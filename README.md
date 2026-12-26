@@ -9,6 +9,23 @@
 
 
 
+## Local Development
+
+> - Note I'm using Debian Linux on my machine.
+
+> - Install the following dependencies.
+
+```
+sudo apt install build-essential pkg-config libglfw3-dev libglew-dev mesa-utils
+```
+
+<br />
+<br />
+<br />
+
+
+
 ## Learning Resources
 
 > - https://www.opengl.org/Documentation/Documentation.html
+> - [Compiling GLFW](https://www.glfw.org/docs/latest/compile.html)
