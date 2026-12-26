@@ -1,0 +1,26 @@
+name: PR Checks
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    types: ["opened", "synchronize"]
+
+concurrency:
+  group: ${{ github.workflow }}.${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  runs-on: ubuntu-latest
+  steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v7
+
+    - name: Install OpenGL Dependencies
+      run: sudo apt install build-essential pkg-config libglfw3-dev libglew-dev mesa-utils
+
+    - name: Create Build Directory
+      run: mkdir -p build
+
+    - name: Build src_hello Source Program
+      run: make src-hello
