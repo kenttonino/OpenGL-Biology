@@ -24,4 +24,4 @@ jobs:
         run: mkdir -p build
 
       - name: Build src_hello Source Program
-        run: make build-src-hello
+        run: make build-hello

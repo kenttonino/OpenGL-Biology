@@ -19,6 +19,12 @@
 sudo apt install build-essential pkg-config libglfw3-dev libglew-dev mesa-utils
 ```
 
+> - Choose only of the program you want to run.
+
+```sh
+make chemical_bonds bonding=ionic
+```
+
 <br />
 <br />
 <br />
