@@ -1,5 +1,8 @@
-#include <iostream>
+#include <GLFW/glfw3.h>
+#include <cstdio>
+#include <cstdlib>
+#include "../../utils_glfw/utils_glfw.hpp"
 
 void ionic(void) {
-  std::cout << "Hello World." << std::endl;
+  glfw_create_window("NaCL Ionic Bonding");
 }
