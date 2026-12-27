@@ -13,5 +13,9 @@ int main(int argc, char** argv) {
     return 1;
   }
 
+  if (strcmp(argv[1], "--bonding=ionic") == 0) {
+    std::cout << "Testing ionic bonding blocks." << std::endl;
+  }
+
   return 0;
 }
