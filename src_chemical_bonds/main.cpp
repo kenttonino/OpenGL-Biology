@@ -1,5 +1,6 @@
 #include <cstring>
 #include <iostream>
+#include "./ionic/ionic.hpp"
 
 int main(int argc, char** argv) {
   if (argc == 1) {
@@ -14,7 +15,8 @@ int main(int argc, char** argv) {
   }
 
   if (strcmp(argv[1], "--bonding=ionic") == 0) {
-    std::cout << "Testing ionic bonding blocks." << std::endl;
+    ionic();
+    return 0;
   }
 
   return 0;
