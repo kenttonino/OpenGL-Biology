@@ -26,6 +26,7 @@ sudo apt install build-essential pkg-config libglfw3-dev libglew-dev mesa-utils
 make chemical_bonds bonding=ionic
 
 # Testing hello world.
+make hello
 ```
 
 <br />
