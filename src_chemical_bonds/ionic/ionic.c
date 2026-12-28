@@ -8,14 +8,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include "./shader.h"
+#include "./label.h"
 
 #define TAU 6.2831853f
 #define SEG 64
 #define MAX_FLOATS 1024
 static GLint uOffset, uScale, uColor, uAspect;
 
-
-typedef struct { int first, count; float width; } Label;
 static Label sodium, chlorine;
 
 static float v[MAX_FLOATS];
