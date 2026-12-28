@@ -23,5 +23,8 @@ jobs:
       - name: Create Build Directory
         run: mkdir -p build
 
-      - name: Build src_hello Source Program
-        run: make build-src-hello
+      - name: Build src_chemical_bonds Program
+        run: make build-chemical-bonds
+
+      - name: Build src_hello Program
+        run: make build-hello
