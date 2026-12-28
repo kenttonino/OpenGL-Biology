@@ -8,7 +8,6 @@ int main(int argc, char** argv) {
     return 1;
   }
 
-
   if (strcmp(argv[1], "--bonding=") == 0) {
     std::cout << "Pass --bonding value." << std::endl;
     return 1;
