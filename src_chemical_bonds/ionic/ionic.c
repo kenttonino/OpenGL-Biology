@@ -7,27 +7,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "./shader.h"
 
 #define TAU 6.2831853f
 #define SEG 64
 #define MAX_FLOATS 1024
 static GLint uOffset, uScale, uColor, uAspect;
 
-static const char* VS =
-    "#version 330 core\n"
-    "layout(location = 0) in vec2 p;\n"
-    "uniform vec2 offset, scale;\n"
-    "uniform float aspect;\n"
-    "void main() {\n"
-    "    vec2 w = p * scale + offset;\n"
-    "    gl_Position = vec4(w.x / aspect, w.y, 0.0, 1.0);\n"
-    "}\n";
-
-static const char* FS =
-    "#version 330 core\n"
-    "uniform vec3 color;\n"
-    "out vec4 frag;\n"
-    "void main() { frag = vec4(color, 1.0); }\n";
 
 typedef struct { int first, count; float width; } Label;
 static Label sodium, chlorine;
@@ -186,12 +172,13 @@ void ionic(void) {
     glEnableVertexAttribArray(0);
 
     GLuint prog = glCreateProgram();
-    GLuint vs = compile(GL_VERTEX_SHADER, VS), fs = compile(GL_FRAGMENT_SHADER, FS);
-    glAttachShader(prog, vs);
-    glAttachShader(prog, fs);
+    GLuint vertex_shader = compile(GL_VERTEX_SHADER, VERTEX_SHADER);
+    GLuint fragment_shader = compile(GL_FRAGMENT_SHADER, FRAGMENT_SHADER);
+    glAttachShader(prog, vertex_shader);
+    glAttachShader(prog, fragment_shader);
     glLinkProgram(prog);
-    glDeleteShader(vs);
-    glDeleteShader(fs);
+    glDeleteShader(vertex_shader);
+    glDeleteShader(fragment_shader);
     glUseProgram(prog);
     uOffset = glGetUniformLocation(prog, "offset");
     uScale  = glGetUniformLocation(prog, "scale");
