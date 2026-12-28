@@ -13,9 +13,13 @@
 #define TAU 6.2831853f
 #define SEG 64
 #define MAX_FLOATS 1024
-static GLint uOffset, uScale, uColor, uAspect;
 
-static Label sodium, chlorine;
+static GLint u_offset;
+static GLint u_scale;
+static GLint u_color;
+static GLint u_aspect;
+static Label sodium;
+static Label chlorine;
 
 static float vertex_buffer[MAX_FLOATS];
 static int num_floats = 0;
@@ -73,9 +77,9 @@ static GLuint compile(GLenum type, const char* src) {
 
 static void draw(GLenum mode, int first, int count, float x, float y,
                  float s, float r, float g, float b) {
-    glUniform2f(uOffset, x, y);
-    glUniform2f(uScale, s, s);
-    glUniform3f(uColor, r, g, b);
+    glUniform2f(u_offset, x, y);
+    glUniform2f(u_scale, s, s);
+    glUniform3f(u_color, r, g, b);
     glDrawArrays(mode, first, count);
 }
 
@@ -179,10 +183,10 @@ void ionic(void) {
     glDeleteShader(vertex_shader);
     glDeleteShader(fragment_shader);
     glUseProgram(prog);
-    uOffset = glGetUniformLocation(prog, "offset");
-    uScale  = glGetUniformLocation(prog, "scale");
-    uColor  = glGetUniformLocation(prog, "color");
-    uAspect = glGetUniformLocation(prog, "aspect");
+    u_offset = glGetUniformLocation(prog, "offset");
+    u_scale  = glGetUniformLocation(prog, "scale");
+    u_color  = glGetUniformLocation(prog, "color");
+    u_aspect = glGetUniformLocation(prog, "aspect");
 
     double last = glfwGetTime(), t = 0;
     bool paused = false, spaceWas = false;
@@ -200,7 +204,7 @@ void ionic(void) {
         glfwGetFramebufferSize(win, &w, &h);
         if (w > 0 && h > 0) {
             glViewport(0, 0, w, h);
-            glUniform1f(uAspect, (float)w / h);
+            glUniform1f(u_aspect, (float)w / h);
             glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT);
             scene((float)fmod(t, 10.0));
