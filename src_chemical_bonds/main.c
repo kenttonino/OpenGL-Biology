@@ -1,6 +1,6 @@
 #include <string.h>
 #include <stdio.h>
-#include "./ionic/ionic.hpp"
+#include "./ionic/ionic.h"
 
 int main(int argc, char** argv) {
   if (argc == 1) {
