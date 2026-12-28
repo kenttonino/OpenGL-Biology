@@ -1,16 +1,16 @@
 #include <GLFW/glfw3.h>
-#include <iostream>
+#include <stdio.h>
 
 int main(void) {
   if (!glfwInit()) {
-    std::cout << "Failed to initialize GLFW." << std::endl;
+    printf("Failed to initialize GLFW. \n");
     return 1;
   }
 
-  GLFWwindow* win = glfwCreateWindow(1000, 1000, "Hello OpenGL!", nullptr, nullptr);
+  GLFWwindow* win = glfwCreateWindow(1000, 1000, "Hello OpenGL!", NULL, NULL);
   if (!win) {
     glfwTerminate();
-    std::cout << "Failed to create GLFW Window." << std::endl;
+    printf("Failed to create GLFW Window. \n");
     return 1;
   }
   glfwMakeContextCurrent(win);
