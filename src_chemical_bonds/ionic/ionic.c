@@ -17,13 +17,13 @@ static GLint uOffset, uScale, uColor, uAspect;
 
 static Label sodium, chlorine;
 
-static float v[MAX_FLOATS];
-static int n = 0;
+static float vertex_buffer[MAX_FLOATS];
+static int num_floats = 0;
 
 static void push(float x, float y) {
-    if (n + 2 > MAX_FLOATS) abort();
-    v[n++] = x;
-    v[n++] = y;
+    if (num_floats + 2 > MAX_FLOATS) abort();
+    vertex_buffer[num_floats++] = x;
+    vertex_buffer[num_floats++] = y;
 }
 
 static const char* glyph(char c) {
@@ -46,7 +46,7 @@ static const char* glyph(char c) {
 
 static Label addText(const char* word) {
     float width = strlen(word) * 3.0f - 1.0f;
-    int first = n / 2;
+    int first = num_floats / 2;
     float left = -width / 2;
     for (const char* c = word; *c; ++c) {
         const char* g = glyph(*c);
@@ -54,7 +54,7 @@ static Label addText(const char* word) {
             push(left + (g[i] - '0'), (float)(g[i + 1] - '0'));
         left += 3.0f;
     }
-    return (Label){first, n / 2 - first, width};
+    return (Label){first, num_floats / 2 - first, width};
 }
 
 static GLuint compile(GLenum type, const char* src) {
@@ -166,7 +166,7 @@ void ionic(void) {
     glBindVertexArray(vao);
     glGenBuffers(1, &vbo);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferData(GL_ARRAY_BUFFER, n * sizeof(float), v, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, num_floats * sizeof(float), vertex_buffer, GL_STATIC_DRAW);
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, NULL);
     glEnableVertexAttribArray(0);
 
