@@ -1,4 +1,4 @@
-CXX = g++ -g -std=c++17
+CXX = gcc -g -std=gnu11
 WARNING_FLAGS = -Wall -Wextra -Wpedantic
 GL_CFLAGS := ${shell pkg-config --cflags glfw3 glew gl}
 GL_LIBS := ${shell pkg-config --libs glfw3 glew gl}
@@ -27,6 +27,6 @@ chemical-bonds: build-chemical-bonds
 # ------------------------------ #
 .PHONY: build-hello hello
 build-hello:
-	${CXX} ${WARNING_FLAGS} ./src_hello/main.cpp ${GL_CFLAGS} -o ./build/src_hello ${GL_LIBS}
+	${CXX} ${WARNING_FLAGS} ./src_hello/main.c ${GL_CFLAGS} -o ./build/src_hello ${GL_LIBS}
 hello: build-hello
 	./build/src_hello
