@@ -40,11 +40,6 @@ static Label addText(const char* word) {
     return (Label){first, floats_count / 2 - first, width};
 }
 
-static float ease(float a, float b, float t) {
-    float u = clampf((t - a) / (b - a), 0.0f, 1.0f);
-    return u * u * (3.0f - 2.0f * u);
-}
-
 static void scene(float t) {
     float jump = ease(2.0f, 4.0f, t);
     float pull = ease(5.0f, 7.5f, t);

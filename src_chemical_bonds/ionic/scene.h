@@ -53,4 +53,6 @@ extern void shell(
 
 extern float clampf(float x, float lo, float hi);
 
+extern float ease(float a, float b, float t);
+
 #endif
