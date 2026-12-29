@@ -1,6 +1,6 @@
 #include <GLFW/glfw3.h>
-#include <cstdio>
-#include <cstdlib>
+#include <stdio.h>
+#include <stdlib.h>
 
 void glfw_setup(void) {
   if (!glfwInit()) {

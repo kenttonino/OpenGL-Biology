@@ -1,15 +1,15 @@
-#include <cstring>
-#include <iostream>
-#include "./ionic/ionic.hpp"
+#include <string.h>
+#include <stdio.h>
+#include "./ionic/ionic.h"
 
 int main(int argc, char** argv) {
   if (argc == 1) {
-    std::cout << "Pass --bonding flag, its required." << std::endl;
+    printf("Pass --bonding flag, its required. \n");
     return 1;
   }
 
   if (strcmp(argv[1], "--bonding=") == 0) {
-    std::cout << "Pass --bonding value." << std::endl;
+    printf("Pass --bonding value. \n");
     return 1;
   }
 
