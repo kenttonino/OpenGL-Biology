@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "./shader.h"
-#include "./label.h"
+#include "./types.h"
 
 #define TAU 6.2831853f
 #define SEG 64
