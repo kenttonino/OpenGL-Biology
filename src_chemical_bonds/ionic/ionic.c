@@ -9,6 +9,7 @@
 #include "./shader.h"
 #include "./types.h"
 #include "./vertex.h"
+#include "./scene.h"
 
 #define TAU 6.2831853f
 #define SEG 64
@@ -43,20 +44,12 @@ static Label addText(const char* word) {
     return (Label){first, floats_count / 2 - first, width};
 }
 
-static void draw(GLenum mode, int first, int count, float x, float y,
-                 float s, float r, float g, float b) {
-    glUniform2f(u_offset, x, y);
-    glUniform2f(u_scale, s, s);
-    glUniform3f(u_color, r, g, b);
-    glDrawArrays(mode, first, count);
-}
-
 static void disc(float x, float y, float rad, float r, float g, float b) {
-    draw(GL_TRIANGLE_FAN, 0, SEG + 2, x, y, rad, r, g, b);
+    draw(GL_TRIANGLE_FAN, 0, SEG + 2, x, y, rad, r, g, b, u_offset, u_scale, u_color);
 }
 
 static void ring(float x, float y, float rad) {
-    draw(GL_LINE_LOOP, 1, SEG, x, y, rad, 0.35f, 0.35f, 0.4f);
+    draw(GL_LINE_LOOP, 1, SEG, x, y, rad, 0.35f, 0.35f, 0.4f, u_offset, u_scale, u_color);
 }
 
 static void shell(float x, float y, float rad, int n, float spin) {
@@ -83,8 +76,8 @@ static void scene(float t) {
     float clX =  0.8f - 0.29f * pull;
     float spin = 0.6f * t;
 
-    draw(GL_LINES, sodium.first, sodium.count, naX, -0.68f, 0.022f, 1.0f, 1.0f, 1.0f);
-    draw(GL_LINES, chlorine.first, chlorine.count, clX, -0.68f, 0.022f, 1.0f, 1.0f, 1.0f);
+    draw(GL_LINES, sodium.first, sodium.count, naX, -0.68f, 0.022f, 1.0f, 1.0f, 1.0f, u_offset, u_scale, u_color);
+    draw(GL_LINES, chlorine.first, chlorine.count, clX, -0.68f, 0.022f, 1.0f, 1.0f, 1.0f, u_offset, u_scale, u_color);
 
     disc(naX, 0, 0.07f, 0.6f, 0.4f, 0.9f);
     shell(naX, 0, 0.14f, 2, spin);
@@ -107,9 +100,9 @@ static void scene(float t) {
 
     if (jump >= 1.0f) {
         const int H = SEG + 2, V = SEG + 4;
-        draw(GL_LINES, H, 2, naX, 0.6f, 0.05f, 1.0f, 0.4f, 0.4f);
-        draw(GL_LINES, V, 2, naX, 0.6f, 0.05f, 1.0f, 0.4f, 0.4f);
-        draw(GL_LINES, H, 2, clX, 0.6f, 0.05f, 0.4f, 0.6f, 1.0f);
+        draw(GL_LINES, H, 2, naX, 0.6f, 0.05f, 1.0f, 0.4f, 0.4f, u_offset, u_scale, u_color);
+        draw(GL_LINES, V, 2, naX, 0.6f, 0.05f, 1.0f, 0.4f, 0.4f, u_offset, u_scale, u_color);
+        draw(GL_LINES, H, 2, clX, 0.6f, 0.05f, 0.4f, 0.6f, 1.0f, u_offset, u_scale, u_color);
     }
 }
 
