@@ -70,11 +70,12 @@ void ionic(void) {
   sodium = append_word("SODIUM");
   chlorine = append_word("CHLORINE");
 
-  GLuint vao, vbo;
-  glGenVertexArrays(1, &vao);
-  glBindVertexArray(vao);
-  glGenBuffers(1, &vbo);
-  glBindBuffer(GL_ARRAY_BUFFER, vbo);
+  GLuint vertex_array_object;
+  GLuint vertex_buffer_object;
+  glGenVertexArrays(1, &vertex_array_object);
+  glBindVertexArray(vertex_array_object);
+  glGenBuffers(1, &vertex_buffer_object);
+  glBindBuffer(GL_ARRAY_BUFFER, vertex_buffer_object);
   glBufferData(GL_ARRAY_BUFFER, floats_count * sizeof(float), vertex_buffer, GL_STATIC_DRAW);
   glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, NULL);
   glEnableVertexAttribArray(0);
@@ -94,31 +95,33 @@ void ionic(void) {
   u_aspect = glGetUniformLocation(prog, "aspect");
 
   double last = glfwGetTime(), t = 0;
-  bool paused = false, spaceWas = false;
+  bool paused = false;
+  bool space_was = false;
   while (!glfwWindowShouldClose(win)) {
-      double now = glfwGetTime();
-      if (!paused) t += now - last;
-      last = now;
+    double now = glfwGetTime();
+    if (!paused) t += now - last;
+    last = now;
 
-      bool space = glfwGetKey(win, GLFW_KEY_SPACE) == GLFW_PRESS;
-      if (space && !spaceWas) paused = !paused;
-      spaceWas = space;
-      if (glfwGetKey(win, GLFW_KEY_R) == GLFW_PRESS) t = 0;
+    bool space = glfwGetKey(win, GLFW_KEY_SPACE) == GLFW_PRESS;
+    if (space && !space_was) paused = !paused;
+    space_was = space;
+    if (glfwGetKey(win, GLFW_KEY_R) == GLFW_PRESS) t = 0;
 
-      int w, h;
-      glfwGetFramebufferSize(win, &w, &h);
-      if (w > 0 && h > 0) {
-          glViewport(0, 0, w, h);
-          glUniform1f(u_aspect, (float)w / h);
-          glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-          glClear(GL_COLOR_BUFFER_BIT);
-          scene((float)fmod(t, 10.0), u_offset, u_scale, u_color, sodium, chlorine);
-      }
-      glfwSwapBuffers(win);
-      glfwPollEvents();
+    int w, h;
+    glfwGetFramebufferSize(win, &w, &h);
+    if (w > 0 && h > 0) {
+      glViewport(0, 0, w, h);
+      glUniform1f(u_aspect, (float)w / h);
+      glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+      glClear(GL_COLOR_BUFFER_BIT);
+      scene((float)fmod(t, 10.0), u_offset, u_scale, u_color, sodium, chlorine);
+    }
+    glfwSwapBuffers(win);
+    glfwPollEvents();
   }
+
   glDeleteProgram(prog);
-  glDeleteBuffers(1, &vbo);
-  glDeleteVertexArrays(1, &vao);
+  glDeleteBuffers(1, &vertex_buffer_object);
+  glDeleteVertexArrays(1, &vertex_array_object);
   glfwTerminate();
 }
