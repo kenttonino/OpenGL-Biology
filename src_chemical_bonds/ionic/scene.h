@@ -40,4 +40,15 @@ void ring(
   GLint u_color
 );
 
+void shell(
+  float x,
+  float y,
+  float radian,
+  int n,
+  float spin,
+  GLint u_offset,
+  GLint u_scale,
+  GLint u_color
+);
+
 #endif

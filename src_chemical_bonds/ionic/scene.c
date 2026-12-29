@@ -1,6 +1,7 @@
 #define GL_GLEXT_PROTOTYPES
 #include <GL/glcorearb.h>
 #define GLFW_INCLUDE_NONE
+#include <math.h>
 #include "./types.h"
 
 void draw(
@@ -46,4 +47,22 @@ void ring(
   GLint u_color
 ) {
   draw(GL_LINE_LOOP, 1, SEG, x, y, radian, 0.35f, 0.35f, 0.4f, u_offset, u_scale, u_color);
+}
+
+void shell(
+  float x,
+  float y,
+  float radian,
+  int n,
+  float spin,
+  GLint u_offset,
+  GLint u_scale,
+  GLint u_color
+) {
+  ring(x, y, radian, u_offset, u_scale, u_color);
+
+  for (int i = 0; i < n; ++i) {
+    float a = spin + TAU * i / n;
+    disc(x + radian * cosf(a), y + radian * sinf(a), 0.018f, 0.3f, 0.8f, 1.0f, u_offset, u_scale, u_color);
+  }
 }
