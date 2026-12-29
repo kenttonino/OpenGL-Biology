@@ -19,7 +19,7 @@ extern void draw(
   GLint u_color
 );
 
-void disc(
+extern void disc(
   float x,
   float y,
   float radian,
@@ -31,7 +31,7 @@ void disc(
   GLint u_color
 );
 
-void ring(
+extern void ring(
   float x,
   float y,
   float radian,
@@ -40,7 +40,7 @@ void ring(
   GLint u_color
 );
 
-void shell(
+extern void shell(
   float x,
   float y,
   float radian,
@@ -50,5 +50,7 @@ void shell(
   GLint u_scale,
   GLint u_color
 );
+
+extern float clampf(float x, float lo, float hi);
 
 #endif

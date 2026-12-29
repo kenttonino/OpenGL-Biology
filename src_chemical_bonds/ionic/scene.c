@@ -66,3 +66,7 @@ void shell(
     disc(x + radian * cosf(a), y + radian * sinf(a), 0.018f, 0.3f, 0.8f, 1.0f, u_offset, u_scale, u_color);
   }
 }
+
+float clampf(float x, float lo, float hi) {
+  return x < lo ? lo : (x > hi ? hi : x);
+}
