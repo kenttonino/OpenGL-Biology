@@ -3,6 +3,7 @@
 #define GL_GLEXT_PROTOTYPES
 #include <GL/glcorearb.h>
 #define GLFW_INCLUDE_NONE
+#include "./types.h"
 
 extern void draw(
   GLenum mode,
@@ -54,5 +55,14 @@ extern void shell(
 extern float clampf(float x, float lo, float hi);
 
 extern float ease(float a, float b, float t);
+
+extern void scene(
+  float t,
+  GLint u_offset,
+  GLint u_scale,
+  GLint u_color,
+  Label sodium,
+  Label chlorine
+);
 
 #endif

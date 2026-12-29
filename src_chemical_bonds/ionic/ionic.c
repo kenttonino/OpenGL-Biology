@@ -40,43 +40,6 @@ static Label addText(const char* word) {
     return (Label){first, floats_count / 2 - first, width};
 }
 
-static void scene(float t) {
-    float jump = ease(2.0f, 4.0f, t);
-    float pull = ease(5.0f, 7.5f, t);
-    float naX = -0.8f + 0.29f * pull;
-    float clX =  0.8f - 0.29f * pull;
-    float spin = 0.6f * t;
-
-    draw(GL_LINES, sodium.first, sodium.count, naX, -0.68f, 0.022f, 1.0f, 1.0f, 1.0f, u_offset, u_scale, u_color);
-    draw(GL_LINES, chlorine.first, chlorine.count, clX, -0.68f, 0.022f, 1.0f, 1.0f, 1.0f, u_offset, u_scale, u_color);
-
-    disc(naX, 0, 0.07f, 0.6f, 0.4f, 0.9f, u_offset, u_scale, u_color);
-    shell(naX, 0, 0.14f, 2, spin, u_offset, u_scale, u_color);
-    shell(naX, 0, 0.26f, 8, -spin, u_offset, u_scale, u_color);
-    if (jump < 1.0f) ring(naX, 0, 0.40f, u_offset, u_scale, u_color);
-
-    disc(clX, 0, 0.09f, 0.3f, 0.8f, 0.35f, u_offset, u_scale, u_color);
-    shell(clX, 0, 0.16f, 2, spin, u_offset, u_scale, u_color);
-    shell(clX, 0, 0.30f, 8, -spin, u_offset, u_scale, u_color);
-    ring(clX, 0, 0.46f, u_offset, u_scale, u_color);
-    for (int i = 1; i < 8; ++i) {
-        float a = TAU / 2 + TAU * i / 8;
-        disc(clX + 0.46f * cosf(a), 0.46f * sinf(a), 0.018f, 0.3f, 0.8f, 1.0f, u_offset, u_scale, u_color);
-    }
-
-    float sx = naX + 0.40f, ex = clX - 0.46f;
-    disc(sx + (ex - sx) * jump,
-         0.25f * sinf(jump * TAU / 2),
-         0.025f, 1.0f, 0.85f, 0.2f, u_offset, u_scale, u_color);
-
-    if (jump >= 1.0f) {
-        const int H = SEG + 2, V = SEG + 4;
-        draw(GL_LINES, H, 2, naX, 0.6f, 0.05f, 1.0f, 0.4f, 0.4f, u_offset, u_scale, u_color);
-        draw(GL_LINES, V, 2, naX, 0.6f, 0.05f, 1.0f, 0.4f, 0.4f, u_offset, u_scale, u_color);
-        draw(GL_LINES, H, 2, clX, 0.6f, 0.05f, 0.4f, 0.6f, 1.0f, u_offset, u_scale, u_color);
-    }
-}
-
 void ionic(void) {
     if (!glfwInit()) return;
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -139,7 +102,7 @@ void ionic(void) {
             glUniform1f(u_aspect, (float)w / h);
             glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT);
-            scene((float)fmod(t, 10.0));
+            scene((float)fmod(t, 10.0), u_offset, u_scale, u_color, sodium, chlorine);
         }
         glfwSwapBuffers(win);
         glfwPollEvents();
