@@ -19,4 +19,16 @@ extern void draw(
   GLint u_color
 );
 
+void disc(
+  float x,
+  float y,
+  float radian,
+  float red,
+  float green,
+  float blue,
+  GLint u_offset,
+  GLint u_scale,
+  GLint u_color
+);
+
 #endif
