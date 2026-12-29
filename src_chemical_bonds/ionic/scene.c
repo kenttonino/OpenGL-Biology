@@ -36,3 +36,14 @@ void disc(
 ) {
   draw(GL_TRIANGLE_FAN, 0, SEG + 2, x, y, radian, red, green, blue, u_offset, u_scale, u_color);
 }
+
+void ring(
+  float x,
+  float y,
+  float radian,
+  GLint u_offset,
+  GLint u_scale,
+  GLint u_color
+) {
+  draw(GL_LINE_LOOP, 1, SEG, x, y, radian, 0.35f, 0.35f, 0.4f, u_offset, u_scale, u_color);
+}

@@ -31,4 +31,13 @@ void disc(
   GLint u_color
 );
 
+void ring(
+  float x,
+  float y,
+  float radian,
+  GLint u_offset,
+  GLint u_scale,
+  GLint u_color
+);
+
 #endif

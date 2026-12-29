@@ -40,13 +40,8 @@ static Label addText(const char* word) {
     return (Label){first, floats_count / 2 - first, width};
 }
 
-
-static void ring(float x, float y, float rad) {
-    draw(GL_LINE_LOOP, 1, SEG, x, y, rad, 0.35f, 0.35f, 0.4f, u_offset, u_scale, u_color);
-}
-
 static void shell(float x, float y, float rad, int n, float spin) {
-    ring(x, y, rad);
+    ring(x, y, rad, u_offset, u_scale, u_color);
     for (int i = 0; i < n; ++i) {
         float a = spin + TAU * i / n;
         disc(x + rad * cosf(a), y + rad * sinf(a), 0.018f, 0.3f, 0.8f, 1.0f, u_offset, u_scale, u_color);
@@ -75,12 +70,12 @@ static void scene(float t) {
     disc(naX, 0, 0.07f, 0.6f, 0.4f, 0.9f, u_offset, u_scale, u_color);
     shell(naX, 0, 0.14f, 2, spin);
     shell(naX, 0, 0.26f, 8, -spin);
-    if (jump < 1.0f) ring(naX, 0, 0.40f);
+    if (jump < 1.0f) ring(naX, 0, 0.40f, u_offset, u_scale, u_color);
 
     disc(clX, 0, 0.09f, 0.3f, 0.8f, 0.35f, u_offset, u_scale, u_color);
     shell(clX, 0, 0.16f, 2, spin);
     shell(clX, 0, 0.30f, 8, -spin);
-    ring(clX, 0, 0.46f);
+    ring(clX, 0, 0.46f, u_offset, u_scale, u_color);
     for (int i = 1; i < 8; ++i) {
         float a = TAU / 2 + TAU * i / 8;
         disc(clX + 0.46f * cosf(a), 0.46f * sinf(a), 0.018f, 0.3f, 0.8f, 1.0f, u_offset, u_scale, u_color);
