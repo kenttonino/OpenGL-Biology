@@ -10,6 +10,7 @@
 #include "./types.h"
 #include "./vertex.h"
 #include "./scene.h"
+#include "../../utils_glfw/utils_glfw.h"
 
 static GLint u_offset;
 static GLint u_scale;
@@ -48,21 +49,16 @@ static Label append_word(const char* word) {
 }
 
 void ionic(void) {
-  if (!glfwInit()) return;
-  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-  glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-  glfwWindowHint(GLFW_SAMPLES, 4);
-  glfwWindowHint(GLFW_MAXIMIZED, GLFW_TRUE);
-  GLFWwindow* win = glfwCreateWindow(1280, 720, "NaCl ionic bond", NULL, NULL);
-  if (!win) { glfwTerminate(); return; }
-  glfwMakeContextCurrent(win);
+  glfw_setup();
+  GLFWwindow* window = glfw_create_window("NaCl Ionic Bonding");
+  glfwMakeContextCurrent(window);
   glfwSwapInterval(1);
 
   append_vertex(0, 0);
   for (int i = 0; i <= SEG; ++i) {
     append_vertex(cosf(TAU * i / SEG), sinf(TAU * i / SEG));
   }
+
   append_vertex(-1, 0);
   append_vertex(1, 0);
   append_vertex(0, -1);
@@ -70,11 +66,12 @@ void ionic(void) {
   sodium = append_word("SODIUM");
   chlorine = append_word("CHLORINE");
 
-  GLuint vao, vbo;
-  glGenVertexArrays(1, &vao);
-  glBindVertexArray(vao);
-  glGenBuffers(1, &vbo);
-  glBindBuffer(GL_ARRAY_BUFFER, vbo);
+  GLuint vertex_array_object;
+  GLuint vertex_buffer_object;
+  glGenVertexArrays(1, &vertex_array_object);
+  glBindVertexArray(vertex_array_object);
+  glGenBuffers(1, &vertex_buffer_object);
+  glBindBuffer(GL_ARRAY_BUFFER, vertex_buffer_object);
   glBufferData(GL_ARRAY_BUFFER, floats_count * sizeof(float), vertex_buffer, GL_STATIC_DRAW);
   glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, NULL);
   glEnableVertexAttribArray(0);
@@ -94,31 +91,33 @@ void ionic(void) {
   u_aspect = glGetUniformLocation(prog, "aspect");
 
   double last = glfwGetTime(), t = 0;
-  bool paused = false, spaceWas = false;
-  while (!glfwWindowShouldClose(win)) {
-      double now = glfwGetTime();
-      if (!paused) t += now - last;
-      last = now;
+  bool paused = false;
+  bool space_was = false;
+  while (!glfwWindowShouldClose(window)) {
+    double now = glfwGetTime();
+    if (!paused) t += now - last;
+    last = now;
 
-      bool space = glfwGetKey(win, GLFW_KEY_SPACE) == GLFW_PRESS;
-      if (space && !spaceWas) paused = !paused;
-      spaceWas = space;
-      if (glfwGetKey(win, GLFW_KEY_R) == GLFW_PRESS) t = 0;
+    bool space = glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS;
+    if (space && !space_was) paused = !paused;
+    space_was = space;
+    if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS) t = 0;
 
-      int w, h;
-      glfwGetFramebufferSize(win, &w, &h);
-      if (w > 0 && h > 0) {
-          glViewport(0, 0, w, h);
-          glUniform1f(u_aspect, (float)w / h);
-          glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-          glClear(GL_COLOR_BUFFER_BIT);
-          scene((float)fmod(t, 10.0), u_offset, u_scale, u_color, sodium, chlorine);
-      }
-      glfwSwapBuffers(win);
-      glfwPollEvents();
+    int w, h;
+    glfwGetFramebufferSize(window, &w, &h);
+    if (w > 0 && h > 0) {
+      glViewport(0, 0, w, h);
+      glUniform1f(u_aspect, (float)w / h);
+      glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+      glClear(GL_COLOR_BUFFER_BIT);
+      scene((float)fmod(t, 10.0), u_offset, u_scale, u_color, sodium, chlorine);
+    }
+    glfwSwapBuffers(window);
+    glfwPollEvents();
   }
+
   glDeleteProgram(prog);
-  glDeleteBuffers(1, &vbo);
-  glDeleteVertexArrays(1, &vao);
+  glDeleteBuffers(1, &vertex_buffer_object);
+  glDeleteVertexArrays(1, &vertex_array_object);
   glfwTerminate();
 }
