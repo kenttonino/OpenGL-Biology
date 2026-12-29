@@ -11,10 +11,6 @@
 #include "./vertex.h"
 #include "./scene.h"
 
-#define TAU 6.2831853f
-#define SEG 64
-#define MAX_FLOATS 1024
-
 static GLint u_offset;
 static GLint u_scale;
 static GLint u_color;
