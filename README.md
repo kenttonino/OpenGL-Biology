@@ -1,6 +1,6 @@
 ## Description
 
-https://github.com/user-attachments/assets/189b63cc-5bbd-4463-9ec2-23cff56d4ed7
+https://github.com/user-attachments/assets/ccd24678-d9af-4931-bfa1-1b98bd711109
 
 > - Learning Biology using OpenGL and C++.
 > - This is intended only to simulate and visualize biology topics for it helps me understand more.
