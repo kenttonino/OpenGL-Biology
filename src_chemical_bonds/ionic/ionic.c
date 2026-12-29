@@ -54,15 +54,20 @@ void ionic(void) {
   glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
   glfwWindowHint(GLFW_SAMPLES, 4);
   glfwWindowHint(GLFW_MAXIMIZED, GLFW_TRUE);
-  GLFWwindow* win = glfwCreateWindow(1280, 720, "NaCl ionic bond", NULL, NULL);
-  if (!win) { glfwTerminate(); return; }
-  glfwMakeContextCurrent(win);
+  GLFWwindow* window = glfwCreateWindow(1280, 720, "NaCl ionic bond", NULL, NULL);
+  if (!window) {
+    glfwTerminate();
+    return;
+  }
+
+  glfwMakeContextCurrent(window);
   glfwSwapInterval(1);
 
   append_vertex(0, 0);
   for (int i = 0; i <= SEG; ++i) {
     append_vertex(cosf(TAU * i / SEG), sinf(TAU * i / SEG));
   }
+
   append_vertex(-1, 0);
   append_vertex(1, 0);
   append_vertex(0, -1);
@@ -97,18 +102,18 @@ void ionic(void) {
   double last = glfwGetTime(), t = 0;
   bool paused = false;
   bool space_was = false;
-  while (!glfwWindowShouldClose(win)) {
+  while (!glfwWindowShouldClose(window)) {
     double now = glfwGetTime();
     if (!paused) t += now - last;
     last = now;
 
-    bool space = glfwGetKey(win, GLFW_KEY_SPACE) == GLFW_PRESS;
+    bool space = glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS;
     if (space && !space_was) paused = !paused;
     space_was = space;
-    if (glfwGetKey(win, GLFW_KEY_R) == GLFW_PRESS) t = 0;
+    if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS) t = 0;
 
     int w, h;
-    glfwGetFramebufferSize(win, &w, &h);
+    glfwGetFramebufferSize(window, &w, &h);
     if (w > 0 && h > 0) {
       glViewport(0, 0, w, h);
       glUniform1f(u_aspect, (float)w / h);
@@ -116,7 +121,7 @@ void ionic(void) {
       glClear(GL_COLOR_BUFFER_BIT);
       scene((float)fmod(t, 10.0), u_offset, u_scale, u_color, sodium, chlorine);
     }
-    glfwSwapBuffers(win);
+    glfwSwapBuffers(window);
     glfwPollEvents();
   }
 
