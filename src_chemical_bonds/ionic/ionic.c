@@ -4,7 +4,6 @@
 #include <GLFW/glfw3.h>
 #include <math.h>
 #include <stdbool.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "./shader.h"
@@ -42,20 +41,6 @@ static Label addText(const char* word) {
         left += 3.0f;
     }
     return (Label){first, floats_count / 2 - first, width};
-}
-
-static GLuint compile(GLenum type, const char* src) {
-    GLuint s = glCreateShader(type);
-    glShaderSource(s, 1, &src, NULL);
-    glCompileShader(s);
-    GLint ok = 0;
-    glGetShaderiv(s, GL_COMPILE_STATUS, &ok);
-    if (!ok) {
-        char msg[512];
-        glGetShaderInfoLog(s, sizeof msg, NULL, msg);
-        fprintf(stderr, "shader: %s\n", msg);
-    }
-    return s;
 }
 
 static void draw(GLenum mode, int first, int count, float x, float y,
@@ -158,8 +143,8 @@ void ionic(void) {
     glEnableVertexAttribArray(0);
 
     GLuint prog = glCreateProgram();
-    GLuint vertex_shader = compile(GL_VERTEX_SHADER, VERTEX_SHADER);
-    GLuint fragment_shader = compile(GL_FRAGMENT_SHADER, FRAGMENT_SHADER);
+    GLuint vertex_shader = compile_shader(GL_VERTEX_SHADER, VERTEX_SHADER);
+    GLuint fragment_shader = compile_shader(GL_FRAGMENT_SHADER, FRAGMENT_SHADER);
     glAttachShader(prog, vertex_shader);
     glAttachShader(prog, fragment_shader);
     glLinkProgram(prog);

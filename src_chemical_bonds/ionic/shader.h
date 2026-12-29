@@ -1,5 +1,12 @@
 #ifndef SRC_CHEMICAL_BONDS_IONIC_SHADER_H
 #define SRC_CHEMICAL_BONDS_IONIC_SHADER_H
+#define GL_GLEXT_PROTOTYPES
+#include <GL/glcorearb.h>
+#define GLFW_INCLUDE_NONE
+#include <GLFW/glfw3.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <string.h>
 
 static const char* VERTEX_SHADER =
     "#version 330 core\n"
@@ -16,5 +23,7 @@ static const char* FRAGMENT_SHADER =
     "uniform vec3 color;\n"
     "out vec4 frag;\n"
     "void main() { frag = vec4(color, 1.0); }\n";
+
+GLuint compile_shader(GLenum type, const char* source);
 
 #endif
